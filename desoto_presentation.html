@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hampton Road Corridor Initiative - Presidium</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 40px;
+            background: white;
+            margin-bottom: 2px;
+        }
+
+        .slide-content {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        /* Title Slide */
+        .title-slide {
+            background: #1a1a1a;
+            color: white;
+            text-align: left;
+        }
+
+        .title-slide h1 {
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin-bottom: 40px;
+        }
+
+        .title-slide .project-name {
+            font-size: 1.5rem;
+            font-weight: 300;
+            opacity: 0.7;
+            margin-bottom: 80px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .title-slide .meta {
+            font-size: 0.95rem;
+            opacity: 0.6;
+            letter-spacing: 1px;
+        }
+
+        /* Typography */
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 60px;
+            letter-spacing: -1px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin: 40px 0 20px 0;
+            letter-spacing: -0.5px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 24px;
+            font-weight: 300;
+        }
+
+        /* Stats Grid */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 60px;
+            margin: 60px 0;
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-value {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: -2px;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+        }
+
+        /* Divider */
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: #1a1a1a;
+            margin: 60px 0;
+        }
+
+        /* List Styles */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 40px 0;
+        }
+
+        li {
+            padding: 16px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 1.05rem;
+            color: #444;
+            font-weight: 300;
+        }
+
+        li:last-child {
+            border-bottom: none;
+        }
+
+        /* Project Cards */
+        .project {
+            margin: 80px 0;
+        }
+
+        .project-header {
+            margin-bottom: 40px;
+        }
+
+        .project-title {
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .project-location {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 300;
+        }
+
+        .project-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin: 40px 0;
+            padding: 40px 0;
+            border-top: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meta-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+
+        .meta-value {
+            font-size: 1.1rem;
+            color: #1a1a1a;
+            font-weight: 300;
+        }
+
+        /* Quote Block */
+        .quote {
+            border-left: 2px solid #1a1a1a;
+            padding-left: 40px;
+            margin: 60px 0;
+            font-style: italic;
+        }
+
+        .quote p {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            color: #1a1a1a;
+            margin-bottom: 30px;
+        }
+
+        .quote-author {
+            font-style: normal;
+            font-size: 1rem;
+            color: #666;
+            font-weight: 400;
+        }
+
+        /* Goals Grid */
+        .goals {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .goal {
+            text-align: center;
+            padding: 40px 20px;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .goal:hover {
+            border-color: #1a1a1a;
+            transform: translateY(-4px);
+        }
+
+        .goal-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .goal-title {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 400;
+        }
+
+        /* Team Grid */
+        .team {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-name {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+            font-weight: 400;
+        }
+
+        .team-role {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 300;
+        }
+
+        /* Capabilities */
+        .capabilities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .capability {
+            padding: 40px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .capability h4 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .capability p {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 40px;
+            right: 40px;
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: white;
+            border: 1px solid #1a1a1a;
+            color: #1a1a1a;
+            padding: 12px 24px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 400;
+        }
+
+        .nav-btn:hover {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        /* Progress Bar */
+        .progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: #1a1a1a;
+            z-index: 101;
+            transition: width 0.1s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 60px 24px;
+            }
+
+            .title-slide h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .stats {
+                gap: 40px;
+            }
+
+            .stat-value {
+                font-size: 2.5rem;
+            }
+
+            .nav {
+                top: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress" id="progress"></div>
+    
+    <div class="nav">
+        <button class="nav-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Top</button>
+    </div>
+
+    <!-- Slide 1: Title -->
+    <div class="slide title-slide">
+        <div class="slide-content">
+            <div class="project-name">Hampton Road Corridor Initiative</div>
+            <h1>A Vision for<br>DeSoto</h1>
+            <div class="meta">Presidium · January 13, 2026</div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Introduction -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>About Presidium</h2>
+            <div class="divider"></div>
+            <p>Presidium is a vertically-integrated real estate firm with current assets totaling approximately $2.6 billion and a notable track record of creating significant value for our investors. We specialize in value-add transformations, new development, master planning, property management, asset management, and distressed assets / special servicing.</p>
+            
+            <p>Presidium is a best-in-class real estate development firm with a ten-year development pipeline exceeding 25 million buildable SF.</p>
+            
+            <p>Presidium owns, manages and develops commercial, residential and mixed-use real estate.</p>
+
+            <div class="quote">
+                <p>Our goal is to become the world's preeminent developer and operator of master planned mixed-use communities. We design experiences, create unique places, and strive to maintain the authenticity of our surroundings.</p>
+            </div>
+
+            <p>We want our portfolio to positively impact the lives of those who live, work, play and thrive in our communities. We build for the future, work with best-in-class consultants, employ masterful designs, and execute with precision to create places that inspire.</p>
+        </div>
+    </div>
+
+    <!-- Slide 3: Proven Execution -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Proven Execution</h2>
+            <div class="divider"></div>
+            
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value">19</div>
+                    <div class="stat-label">Completed Projects<br>~7,000 Units</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Under Construction<br>~1,500 Units</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">24</div>
+                    <div class="stat-label">Scheduled 2025-26<br>~6,500 Units</div>
+                </div>
+            </div>
+
+            <ul>
+                <li>Recognized for industry excellence by D CEO</li>
+                <li>Honored by The Dallas Business Journal</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Slide 4: Letter -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>To DeSoto</h2>
+            <div class="divider"></div>
+            <p>City of DeSoto and DeSoto Development Corporation,</p>
+            
+            <p>Presidium is pleased to introduce our firm in response to the Hampton Road Corridor Redevelopment Initiative you recently issued, and to provide our insight, knowledge and experience in relation to this ambitious mixed-use development.</p>
+            
+            <p>Presidium has been involved in real estate investment, development and management for the past 23 years. We are co-headquartered in Dallas and Austin, and bring a successful track record of developing best-in-class projects, delivering superior returns to our investors, and overcoming operational and development challenges to create enterprise value. We are particularly skilled in mixed-use development, having a team solely dedicated to this area, and are currently in various stages of development on several mixed-use projects across Texas. We work collaboratively with some of the most recognized master planners, landscape architects, architects, interior designers and civil engineers in the country. We hope to bring all of our, and our consultants', institutional knowledge to the table to assist you with this project.</p>
+            
+            <p>With the real estate industry poised to emerge from a 4 year downtown, the timing of your project could not be better. We believe that lower interest rates and rising rents that are expected in 2026 will be a catalyst to spurring real estate growth across the state of Texas.</p>
+            
+            <p><strong>Our competitive advantage lies in the fact that:</strong></p>
+            <ul>
+                <li>We are highly qualified and full of market intel having worked on several similarly styled projects over the past dozen years</li>
+                <li>We know all of the levers that need to be pulled to get complicated projects like this off the ground</li>
+                <li>Our project team consists of good, honest and hardworking perfectionists</li>
+            </ul>
+            
+            <div class="quote">
+                <p>Rather than propose a single path forward on this project, we believe this should be an interactive process, whereby together we help you explore a menu of options to consider for capitalizing this venture in the most efficient and cost-effective manner. We pride ourselves on being problem solvers, and we will approach this project with full transparency as how we underwrite the various vertical components.</p>
+            </div>
+            
+            <p>We look forward to discussing this exciting project in the weeks and months ahead.</p>
+            
+            <p><strong>Best regards,<br>Cross Moceri<br>Co-CEO, Presidium</strong></p>
+        </div>
+    </div>
+
+    <!-- Slide 5: Capabilities -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Core Capabilities</h2>
+            <div class="divider"></div>
+            
+            <div class="capabilities">
+                <div class="capability">
+                    <h4>Market Intelligence</h4>
+                    <p>Extensive experience from dozens of similar projects over the past twelve years</p>
+                </div>
+                <div class="capability">
+                    <h4>Execution Expertise</h4>
+                    <p>Deep understanding of bringing complex mixed-use projects to completion</p>
+                </div>
+                <div class="capability">
+                    <h4>Full Integration</h4>
+                    <p>Value-add transformations, master planning, development, and asset management</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: River Park -->
+    <div class="slide">
+        <div class="slide-content">
+            <div class="project">
+                <div class="project-header">
+                    <div class="project-title">Representative Project — River Park</div>
+                    <div class="project-location">Austin, TX</div>
+                </div>
+
+                <div style="margin: 40px 0;">
+                    <img src="images/riverpark.jpg" alt="River Park Development" style="width: 100%; height: auto; border-radius: 8px;">
+                </div>
+                
+                <div class="project-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Land Size</div>
+                        <div class="meta-value">110 Acres</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Development SF</div>
+                        <div class="meta-value">10M+ GSF</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Residential Units</div>
+                        <div class="meta-value">5,000 Units</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Commercial SF</div>
+                        <div class="meta-value">435,000 GSF</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Hotel Keys</div>
+                        <div class="meta-value">600 Keys</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Parkland</div>
+                        <div class="meta-value">30+ Acres</div>
+                    </div>
+                </div>
+
+                <p>Large-scale transit-oriented mixed-use development featuring residential, entertainment, retail, office space, and public parks. Phase 1 includes a 4,000-capacity live music venue opening early 2027.</p>
+
+                <ul>
+                    <li>Partners Group (Institutional Equity)</li>
+                    <li>AEG (Entertainment)</li>
+                    <li>Westfield (Retail)</li>
+                    <li>Gensler, Works Progress Architecture (Design)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: The Row -->
+    <div class="slide">
+        <div class="slide-content">
+            <div class="project">
+                <div class="project-header">
+                    <div class="project-title">Representative Project — The Row</div>
+                    <div class="project-location">State Highways 71 & 130, Del Valle</div>
+                </div>
+                
+                <div class="project-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Scale</div>
+                        <div class="meta-value">314-acre community</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Investment</div>
+                        <div class="meta-value">~$2B development</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Status</div>
+                        <div class="meta-value">Phase I stabilized</div>
+                    </div>
+                </div>
+
+                <p>Master-planned community with residential, retail, office, hospitality, and public realm. Phase I completed with 307 units under lease-up. Phase II retail breaking ground early 2025.</p>
+
+                <ul>
+                    <li>100,000 SF retail expansion planned</li>
+                    <li>AC Hotel by Marriott partnership</li>
+                    <li>Second 300+ unit multifamily component</li>
+                    <li>Integrated public spaces and amenities</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Pecan District -->
+    <div class="slide">
+        <div class="slide-content">
+            <div class="project">
+                <div class="project-header">
+                    <div class="project-title">Representative Project — Pecan District</div>
+                    <div class="project-location">Central Pflugerville, North Austin</div>
+                </div>
+                
+                <div class="project-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Type</div>
+                        <div class="meta-value">Master-planned district</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Investment</div>
+                        <div class="meta-value">~$1B development</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Phase I</div>
+                        <div class="meta-value">272 units stabilized</div>
+                    </div>
+                </div>
+
+                <p>Mixed-use district featuring residential, office, retail, hospitality, and public plazas. Phase I delivered with modern amenities including fitness center, pool, coworking spaces, and walkable pathways.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Project Goals -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Our Approach</h2>
+            <div class="divider"></div>
+            <p>We align our development strategy with DeSoto's vision to create a transformative project that serves as an economic catalyst while earning strong community support.</p>
+            
+            <div class="goals">
+                <div class="goal">
+                    <div class="goal-icon">💰</div>
+                    <div class="goal-title">Economically Sound</div>
+                </div>
+                <div class="goal">
+                    <div class="goal-icon">🚀</div>
+                    <div class="goal-title">Catalyst Project</div>
+                </div>
+                <div class="goal">
+                    <div class="goal-icon">🤝</div>
+                    <div class="goal-title">Community Support</div>
+                </div>
+                <div class="goal">
+                    <div class="goal-icon">✨</div>
+                    <div class="goal-title">Signature Development</div>
+                </div>
+                <div class="goal">
+                    <div class="goal-icon">🔗</div>
+                    <div class="goal-title">Connectivity</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Team -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>I.2 Team Structure</h2>
+            <div class="divider"></div>
+            <p>We believe our C-suite, our development team and our mixed-use team will all play a role in this project given it's scale and scope. Below are short bios on our team members that will be involved:</p>
+            
+            <div style="margin-top: 60px;">
+                <div style="margin-bottom: 50px;">
+                    <h3 style="color: #2a5298; text-transform: uppercase; letter-spacing: 1px; font-size: 1rem; margin-bottom: 8px;">Cross Moceri</h3>
+                    <div style="color: #2a5298; font-size: 0.9rem; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">Principal, Co-CEO</div>
+                    <p>Cross Moceri is Co-Founder and Co-CEO of Presidium, and is primarily responsible for master planning, development, capital formation, acquisitions, financial structuring and portfolio oversight. Over the past decade, Cross has spearheaded more than $3 billion of real estate investments and over $2.5 billion of successful realizations. Cross is an active member of several trade associations, including Opportunity Austin, the Real Estate Council of Austin, Urban Land Institute, NAIOP, Texas Apartment Association and Land Institute. Cross sits on the Advisory Board of Stewart Title, Austin. Prior to co-founding Presidium, Cross spent 6 years practicing corporate law with MilBank Tweed in Los Angeles. Cross holds a B.A. from the University of Notre Dame in Philosophy, and J.D. from the University of Michigan.</p>
+                </div>
+
+                <div style="margin-bottom: 50px;">
+                    <h3 style="color: #2a5298; text-transform: uppercase; letter-spacing: 1px; font-size: 1rem; margin-bottom: 8px;">John Griggs</h3>
+                    <div style="color: #2a5298; font-size: 0.9rem; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">Principal, Co-CEO</div>
+                    <p>John Griggs is Co-Founder and Co-CEO of Presidium and oversees all operational and financial aspects of Presidium's portfolio, including platform administration, property & asset management, investor relations and dispositions. John has managed the acquisition and integration of more than $4B in real estate assets, the development of over $1.5B of real estate and the expansion of Presidium's platform into several new cities and states in the Southwest and Southeast. Prior to cofounding Presidium, John practiced corporate law for a total of 7 years at Milbank Tweed in Los Angeles and Wilson Sonsini in Palo Alto. John holds an A.B. degree from Stanford University, a J.D. from the University of Michigan, is a member of the Young President's Organization, the Stanford Real Estate Council and TIGER 21.</p>
+                </div>
+
+                <div style="margin-bottom: 50px;">
+                    <h3 style="color: #2a5298; text-transform: uppercase; letter-spacing: 1px; font-size: 1rem; margin-bottom: 8px;">Josh Eames</h3>
+                    <div style="color: #2a5298; font-size: 0.9rem; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">President of Development</div>
+                    <p>Josh Eames is the President of Development at Presidium, overseeing the company's national multifamily development portfolio. Since joining Presidium in 2021, Josh has led the development of over 3,200 units, including the high-profile Presidium Frisco Square, along with another 5,500 units in the company's pipeline. He is known for his expertise in navigating complex development processes, and leading large-scale projects from start to finish. With a background in civil engineering and leadership experience with another major national developer, Josh is recognized for his ability to overcome challenges and drive innovation, which has shaped both Presidium's growth and the broader commercial real estate landscape.</p>
+                </div>
+
+                <div style="margin-bottom: 50px;">
+                    <h3 style="color: #2a5298; text-transform: uppercase; letter-spacing: 1px; font-size: 1rem; margin-bottom: 8px;">Gian Michael Piano</h3>
+                    <div style="color: #2a5298; font-size: 0.9rem; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">Principal</div>
+                    <p>Gian Michael Piano is Principal at Presidium, where he leads the firm's mixed-use development efforts and drives expansion across core asset classes. Since joining in 2016, Michael has played a central role in Presidium's growth, delivering successful ground-up multifamily projects and spearheading its move into large-scale, integrated developments. His leadership has been critical to launching landmark Austin-area projects such as River Park and The Row. With deep experience in multifamily, mixed-use, entitlement, and land development, Michael is known for navigating complex entitlements, executing transformative transactions, and building high-performing teams to bring ambitious projects to life.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11: Financial -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Financial Strength</h2>
+            <div class="divider"></div>
+            <p>Proven financial capacity and extensive experience securing both debt and equity financing for large-scale mixed-use developments.</p>
+            
+            <ul>
+                <li>Strong relationships with institutional equity partners</li>
+                <li>Established track record with major construction lenders</li>
+                <li>Experience structuring complex capital stacks</li>
+                <li>Phased financing aligned with development milestones</li>
+                <li>Balance sheet capacity through all development stages</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Slide 12: Partnership -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Partnership Process</h2>
+            <div class="divider"></div>
+            
+            <ul>
+                <li>Discovery & Analysis — Deep dive into vision, market, and site opportunities</li>
+                <li>Conceptual Planning — Multiple scenarios for programming and phasing</li>
+                <li>Community Engagement — Stakeholder refinement and support building</li>
+                <li>Financial Structuring — Optimal public and private capital mix</li>
+                <li>Design Development — Architecture reflecting DeSoto's character</li>
+                <li>Implementation — Precision execution with transparency</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Slide 13: Closing -->
+    <div class="slide title-slide">
+        <div class="slide-content">
+            <h2 style="color: white; margin-bottom: 40px;">Let's build something extraordinary together.</h2>
+            <div class="divider" style="background: white; opacity: 0.3;"></div>
+            <p style="color: white; opacity: 0.7;">We look forward to partnering with the City of DeSoto to create a transformative development that serves as a model for mixed-use communities across Texas.</p>
+            <div style="margin-top: 60px;">
+                <div style="font-size: 1.2rem; margin-bottom: 8px; opacity: 0.9;">Presidium</div>
+                <div style="font-size: 0.9rem; opacity: 0.6;">Dallas & Austin, Texas</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (window.scrollY / h) * 100;
+            document.getElementById('progress').style.width = scrolled + '%';
+        });
+    </script>
+</body>
+</html>
